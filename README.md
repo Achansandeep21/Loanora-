@@ -66,11 +66,12 @@ DB_HOST=localhost
 DB_USER=your_mysql_user
 DB_PASSWORD=your_mysql_password
 DB_NAME=loanora
-DB_PORT=5000
+PORT=5000
 JWT_SECRET=replace_with_a_long_random_secret
+CORS_ORIGINS=http://localhost:3000,http://127.0.0.1:3000
 ```
 
-`DB_PORT` is the Express server port. The frontend currently calls the API at `http://localhost:5000`, so keep it at `5000` for local development. MySQL uses its default port unless `connectToDB.js` is configured otherwise.
+`PORT` is the Express server port (the legacy `DB_PORT` variable is still accepted as a fallback). The frontend defaults to `http://localhost:5000/api`; set `REACT_APP_API_URL` in the frontend environment to the deployed backend API base URL when serving it to other machines or domains. For example, use `REACT_APP_API_URL=https://api.example.com/api`. Set `CORS_ORIGINS` to a comma-separated list of the exact frontend origins allowed to call the backend. MySQL uses its default port unless `connectToDB.js` is configured otherwise.
 
 In a terminal:
 
@@ -128,7 +129,7 @@ The backend has separate `npm start` and `npm run dev` scripts; run them from `l
 
 ## Deployment and security notes
 
-- Frontend API URLs currently point to `http://localhost:5000`; update them for your deployed backend.
+- Each browser stores its own signed-in session and must log in separately; browser storage is not shared between browsers. Set `REACT_APP_API_URL` and `CORS_ORIGINS` for the deployed frontend/backend origins.
 - Browser-delivered JavaScript is public and can be inspected. Never place database credentials, JWT secrets, or other private keys in the frontend.
 - Keep backend secrets in the backend environment, and configure production CORS, HTTPS, and database access appropriately.
 - This project is a demo and is not ready for real financial processing without further security, privacy, and regulatory work.

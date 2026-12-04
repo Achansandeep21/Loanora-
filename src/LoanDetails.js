@@ -133,9 +133,6 @@ const handleChange = (e) => {
               alt={loan.title}
             />
 
-            <p>
-              {currentImage + 1} / {loan.images.length}
-            </p>
 
           </div>
 
@@ -156,7 +153,8 @@ const handleChange = (e) => {
           <h2>Loan Information</h2>
 
           <p>
-            Interest Rate: {loan.interest}
+            Interest Rate: 
+            {loan.interest}
           </p>
 
           <p>
