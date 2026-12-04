@@ -6,9 +6,7 @@ import Navbar from "./Navbar";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { loginSuccess } from "./redux/authSlice";
-
-// Backend API URL
-const API_URL = "http://localhost:5000/api/auth";
+import API_BASE_URL from "./api";
 
 const Login = () => {
 
@@ -128,7 +126,7 @@ const Login = () => {
     try {
       setLoading(true);
 
-      const response = await fetch(`${API_URL}/login`, {
+      const response = await fetch(`${API_BASE_URL}/auth/login`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -140,8 +138,6 @@ const Login = () => {
       });
 
       const data = await response.json();
-
-      console.log("Login Response:", data);
 
       if (!response.ok) {
         setErrors({
@@ -201,8 +197,6 @@ const Login = () => {
           token: data.token,
         })
       );
-
-      console.log("Customer stored in Redux:", data.user);
 
       // Navigate to profile
       navigate("/profile", {
@@ -287,7 +281,7 @@ const Login = () => {
     try {
       setLoading(true);
 
-      const response = await fetch(`${API_URL}/register`, {
+      const response = await fetch(`${API_BASE_URL}/auth/register`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -302,8 +296,6 @@ const Login = () => {
       });
 
       const data = await response.json();
-
-      console.log("Registration Response:", data);
 
       if (!response.ok) {
         setErrors({

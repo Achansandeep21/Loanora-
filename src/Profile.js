@@ -10,15 +10,15 @@ import {
   updateUser,
   logout,
 } from "./redux/authSlice";
+import API_BASE_URL from "./api";
 
-const API_URL = "http://localhost:5000/api/users";
 const profileRequests = new Map();
 
 const requestProfile = (token) => {
   const pendingRequest = profileRequests.get(token);
   if (pendingRequest) return pendingRequest;
 
-  const request = fetch(`${API_URL}/profile`, {
+  const request = fetch(`${API_BASE_URL}/users/profile`, {
     method: "GET",
     headers: {
       Authorization: `Bearer ${token}`,
