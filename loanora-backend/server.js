@@ -13,17 +13,18 @@ app.use(express.json());
 app.get("/dbconnection", async (req, res) => {
     try {
         const [result] = await db.query("SELECT 1");
-        
+
         res.status(200).json({
             message: "Database connected successfully",
             result: result
         });
-        
+
     } catch (error) {
-        console.log(error);
-        
+        console.log("Database connection failed:", error.message);
+
         res.status(500).json({
-            message: "Database connection failed"
+            message: "Database connection failed",
+            error: error.message
         });
     }
 });

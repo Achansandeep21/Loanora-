@@ -10,5 +10,16 @@ const db = mysql.createPool({
     queueLimit: 0
 });
 
+const promiseDB = db.promise();
 
-module.exports = db.promise();
+// Check database connection immediately
+promiseDB.query("SELECT 1")
+    .then(() => {
+        console.log("Database connected successfully");
+    })
+    .catch((error) => {
+        console.log("Database connection failed");
+        console.log(error.message);
+    });
+
+module.exports = promiseDB;

@@ -1,139 +1,134 @@
-# Loanora - Loan Application Website
+# Loanora
 
-A responsive React-based loan application website for browsing and applying for personal, car, education, and two-wheeler loans. The app includes a landing page, loan category selection, loan application forms, EMI calculator, login/register flow, and user profile screens.
-
-## Overview
-
-This project is a frontend prototype for a digital lending platform. It is designed to help users:
-
-- explore available loan products
-- compare loan options
-- submit loan application details
-- calculate EMI estimates
-- register or log in to a customer portal
-- view profile and application-related information
+Loanora is a React loan information and application-flow demo with an Express/MySQL backend for customer registration, login, and profile retrieval.
 
 ## Features
 
-- Modern landing page with loan highlights and benefits
-- Loan category menu with multiple financing options
-- Dynamic loan application forms based on loan type
-- Loan detail carousel with product info and interest/tenure details
-- EMI calculator page for estimating repayment
-- Customer login and registration UI with validation
-- Profile and identity sections for customer data
-- Responsive styling for mobile and desktop layouts
+- Browse personal, car, education, and two-wheeler loan information.
+- View loan details and enter application details.
+- Estimate repayments with the EMI calculator.
+- Register and log in as a customer.
+- View profile details retrieved from the backend.
+- Keep the customer signed in across page reloads; use **Logout** to clear the saved session.
 
-## Supported Loan Types
+Loan application forms currently continue to the EMI calculator; application records are not persisted by the backend.
 
-- Personal Loan
-- Car Loan
-- Education Loan
-- Two Wheeler Loan
+## Technology
 
-## Tech Stack
+- React, React Router, Redux Toolkit, and Create React App
+- Node.js, Express, JWT, and MySQL
 
-- React
-- React Router DOM
-- HTML/CSS
-- JavaScript
-- Create React App
-
-## Project Structure
+## Repository layout
 
 ```text
 loan-website/
-├── public/
-├── src/
-│   ├── App.js
-│   ├── CarLoan.js
-│   ├── EmiCalculator.js
-│   ├── HomePage.jsx
-│   ├── Identity.js
-│   ├── LoanDetails.js
-│   ├── LoanMenu.js
-│   ├── Login.js
-│   ├── Navbar.js
-│   ├── Profile.js
-│   ├── information.js
-│   ├── images/
-│   ├── index.js
-│   ├── main.css
-│   └── ...
-├── package.json
-├── README.md
-└── package-lock.json
+├── loanora-backend/       # Express API
+├── public/                # Static frontend assets
+├── src/                   # React application
+├── package.json           # Frontend dependencies and scripts
+└── README.md
 ```
 
-## Getting Started
+## Requirements
 
-### Prerequisites
+- Node.js 18 or later and npm
+- MySQL
 
-Make sure you have the following installed:
+## Setup
 
-- Node.js (v18 or newer recommended)
-- npm
+### 1. Create the database
 
-### Installation
+Create a MySQL database and a `users` table. The backend expects these columns:
+
+```sql
+CREATE DATABASE loanora;
+USE loanora;
+
+CREATE TABLE users (
+  user_id INT AUTO_INCREMENT PRIMARY KEY,
+  full_name VARCHAR(255) NOT NULL,
+  email VARCHAR(255) NOT NULL UNIQUE,
+  phone VARCHAR(20) NOT NULL UNIQUE,
+  gender VARCHAR(20) NOT NULL,
+  password_hash VARCHAR(255) NOT NULL,
+  role VARCHAR(32) NOT NULL,
+  status VARCHAR(32) NOT NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
+
+### 2. Configure and run the backend
+
+Create `loanora-backend/.env` (do not commit it) with your local settings:
+
+```dotenv
+DB_HOST=localhost
+DB_USER=your_mysql_user
+DB_PASSWORD=your_mysql_password
+DB_NAME=loanora
+DB_PORT=5000
+JWT_SECRET=replace_with_a_long_random_secret
+```
+
+`DB_PORT` is the Express server port. The frontend currently calls the API at `http://localhost:5000`, so keep it at `5000` for local development. MySQL uses its default port unless `connectToDB.js` is configured otherwise.
+
+In a terminal:
+
+```bash
+cd loanora-backend
+npm install
+npm run dev
+```
+
+The API will be available at `http://localhost:5000`.
+
+### 3. Install and run the frontend
+
+In a second terminal, from the repository root:
 
 ```bash
 npm install
-```
-
-### Run the App
-
-```bash
 npm start
 ```
 
-The application will run in development mode at:
+Open `http://localhost:3000`.
 
-```text
-http://localhost:3000
-```
+## API endpoints
 
-## Available Scripts
+| Method | Endpoint | Purpose |
+| --- | --- | --- |
+| `POST` | `/api/auth/register` | Register a customer and return an authentication token |
+| `POST` | `/api/auth/login` | Authenticate a customer |
+| `GET` | `/api/users/profile` | Retrieve the signed-in customer's profile; requires `Authorization: Bearer <token>` |
+| `GET` | `/dbconnection` | Check the backend's database connection |
 
-```bash
-npm start
-npm test
-npm run build
-```
+## Frontend routes
 
-### Description
-
-- `npm start` — runs the React development server
-- `npm test` — launches the test runner
-- `npm run build` — creates an optimized production build in the `build` directory
-
-## Key Routes
-
-| Route | Description |
+| Route | Page |
 | --- | --- |
-| `/` | Home/landing page |
-| `/login` | Login and registration screen |
-| `/loan-menu` | Loan options menu |
-| `/loan-details/:loanType` | Dynamic loan application page |
-| `/emi-calculator` | Loan EMI estimation page |
-| `/profile` | User profile screen |
-| `/identity` | Identity-related section |
+| `/` | Home |
+| `/login` | Login and registration |
+| `/loan-menu` | Loan categories |
+| `/loan-details/:loanType` | Loan details and application form |
+| `/emi-calculator` | EMI calculator |
+| `/profile` | Customer profile |
+| `/identity` | Identity details |
 
-## Notes
+## Scripts
 
-- This project currently works as a frontend UI prototype.
-- User registration/login validation is implemented on the client side using browser storage (`sessionStorage`).
-- No real backend API, database, or payment integration is connected yet.
-- The app can be extended with backend authentication, real loan APIs, and database persistence.
+Run these commands from the repository root:
 
-## Future Improvements
+```bash
+npm start                 # Start the frontend development server
+npm test -- --watchAll=false
+npm run build             # Create a production build in build/
+```
 
-- integrate backend authentication and database
-- add API-driven loan processing
-- add PDF/approval management
-- add admin dashboard
-- connect EMI calculations to backend rules
-- improve accessibility and performance
+The backend has separate `npm start` and `npm run dev` scripts; run them from `loanora-backend/`.
 
-## License
+## Deployment and security notes
 
-This project is for educational/demo purposes and is not intended for production financial processing without legal and compliance review.
+- Frontend API URLs currently point to `http://localhost:5000`; update them for your deployed backend.
+- Browser-delivered JavaScript is public and can be inspected. Never place database credentials, JWT secrets, or other private keys in the frontend.
+- Keep backend secrets in the backend environment, and configure production CORS, HTTPS, and database access appropriately.
+- This project is a demo and is not ready for real financial processing without further security, privacy, and regulatory work.
